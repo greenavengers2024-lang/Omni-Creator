@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Factory - OmniCreator AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-layout {
+            padding-top: calc(var(--header-height) + 2rem);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .creator-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .master-prompt-container {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            width: 100%;
+        }
+
+        .master-prompt-area {
+            background: rgba(18, 18, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 1.5rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .master-prompt-area::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            z-index: -1;
+            opacity: 0.5;
+            animation: pulse-glow 3s infinite;
+        }
+
+        .master-textarea {
+            width: 100%;
+            min-height: 80px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            resize: none;
+            font-family: var(--font-display);
+        }
+
+        .master-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .prompt-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .results-container {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            animation: fade-in-up 0.8s ease forwards;
+        }
+
+        @media (min-width: 992px) {
+            .results-container {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .result-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-family: var(--font-display);
+        }
+
+        .blog-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .blog-content h3 {
+            color: white;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/9;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            font-size: 0.75rem;
+            color: white;
+            font-style: italic;
+        }
+
+        .social-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .social-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.25rem;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .social-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .badge-twitter {
+            background: #1da1f2;
+        }
+
+        .badge-linkedin {
+            background: #0077b5;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+
+    <div class="animated-bg">
+        <div class="gradient-blob shape-1" style="background: var(--accent-green);"></div>
+        <div class="gradient-blob shape-2" style="background: var(--accent-cyan);"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <i data-lucide="zap" class="text-green"></i>
+                <span>OmniCreator<span class="gradient-text">AI</span></span>
+            </a>
+            <div class="nav-links desktop-only">
+                <a href="dashboard.html" class="text-secondary">Dashboard</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" onclick="toggleApiModal()" style="padding: 0.5rem; border-radius: 50%;">
+                    <i data-lucide="settings" style="width: 20px; height: 20px;"></i>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" class="avatar"
+                        style="width:36px; height:36px; border-radius:50%;">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-layout">
+        <header class="creator-header">
+            <h1 class="hero-title" style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 0.5rem;"><span
+                    class="text-green" style="text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);">Content</span> Factory
+            </h1>
+            <p class="hero-subtitle">Type a topic. Get a full blog post, header images, and social media promos.</p>
+        </header>
+
+        <div class="master-prompt-container">
+            <div class="master-prompt-area">
+                <textarea id="mainPrompt" class="master-textarea"
+                    placeholder="E.g., Write an article about the future of remote work in 2030..."></textarea>
+                <div class="prompt-actions">
+                    <div class="text-muted" style="font-size: 0.875rem;">
+                        <i data-lucide="layers"
+                            style="width:16px; height:16px; display:inline-block; vertical-align:middle;"></i> Generates
+                        Text + Images + Socials
+                    </div>
+                    <button id="generateBtn" class="btn btn-primary btn-large"
+                        style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">
+                        <i data-lucide="cpu"></i> Run Factory
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultsGrid" class="results-container">
+
+            <!-- Blog Article Area -->
+            <div class="result-card glass-panel glow-border" style="grid-row: span 2;">
+                <div class="result-header">
+                    <h2 class="result-title"><i data-lucide="file-text" class="text-green"></i> Generated Article</h2>
+                    <button class="btn btn-ghost" style="padding: 0.5rem 1rem;"><i data-lucide="copy"></i> Copy
+                        HTML</button>
+                </div>
+
+                <div class="blog-content">
+                    <h1 id="res-blog-title"
+                        style="font-family: var(--font-display); font-size: 2.5rem; color: white; line-height: 1.2; margin-bottom: 1.5rem;">
+                        The Decentralized Office: How We'll Work in 2030</h1>
+
+                    <div
+                        style="width: 100%; aspect-ratio: 21/9; background: rgba(0,0,0,0.5); border-radius: 12px; margin-bottom: 2rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80"
+                            style="width:100%; height:100%; object-fit:cover; mix-blend-mode: luminosity; opacity: 0.7;">
+                    </div>
+
+                    <p id="res-blog-p1" style="margin-bottom: 1.5rem;">By 2030, the concept of a "headquarters" will be
+                        studied in history classes rather than business schools. The remote work revolution that began
+                        in the early 2020s has metamorphosed into something entirely different: ambient computing
+                        workspaces.</p>
+
+                    <h3 id="res-blog-h2-1">Holographic Presence Over Zoom</h3>
+                    <p id="res-blog-p2" style="margin-bottom: 1.5rem;">The flat grids of video calls are gone. Enter
+                        spatial computing and light-field technology. Teams now gather in virtual persistent spaces that
+                        exist overlaying their physical rooms. You can look across your physical desk and see the
+                        volumetric projection of your co-worker sitting across from you.</p>
+
+                    <blockquote id="res-blog-quote"
+                        style="border-left: 4px solid var(--accent-green); padding-left: 1rem; margin: 2rem 0; font-style: italic; color: white; font-size: 1.25rem;">
+                        "We stopped trying to simulate the office and started optimizing for pure information transfer."
+                    </blockquote>
+
+                    <h3 id="res-blog-h2-2">Asynchronous by Default</h3>
+                    <p id="res-blog-p3">Meetings are now reserved for purely social bonding or absolute critical
+                        creative collisions. 90% of work is handled asynchronously via hyper-advanced AI agents that
+                        summarize, delegate, and execute tasks based on rough voice notes left by human managers.</p>
+                </div>
+            </div>
+
+            <!-- Auto-Generated Media -->
+            <div class="result-card glass-panel">
+                <div class="result-header">
+                    <h2 class="result-title"><i data-lucide="image" class="text-cyan"></i> Auto-Assets</h2>
+                </div>
+                <div class="text-muted" style="font-size: 0.875rem; margin-bottom: 0.5rem;">Generated context images for
+                    insertion:</div>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=400&q=80">
+                        <div class="gallery-caption">Volumetric Projection concept</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80">
+                        <div class="gallery-caption">AI async agent dashboard</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Distribution -->
+            <div class="result-card glass-panel">
+                <div class="result-header">
+                    <h2 class="result-title"><i data-lucide="share-2" class="text-purple"></i> Distribution</h2>
+                </div>
+
+                <div class="social-feed">
+                    <div class="social-item">
+                        <div class="social-badge badge-twitter"><i data-lucide="twitter"
+                                style="width: 14px; height: 14px;"></i></div>
+                        <p id="res-tw-content"
+                            style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.5rem;">Zoom is dead.
+                            Holographic presence is the new standard. 🔮 I just published a deep dive on how physical
+                            offices will be entirely replaced by ambient spatial computing by 2030. Read the full thesis
+                            here: [Link] 👇</p>
+                        <div id="res-tw-tags" style="color: var(--accent-cyan); font-size: 0.875rem;">#FutureOfWork
+                            #TechTrends #RemoteWork</div>
+                    </div>
+
+                    <div class="social-item">
+                        <div class="social-badge badge-linkedin"><i data-lucide="linkedin"
+                                style="width: 14px; height: 14px;"></i></div>
+                        <p id="res-li-content"
+                            style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.5rem;">Are you still
+                            forcing your team into 9 AM synchronous meetings? You're losing efficiency. My latest
+                            article breaks down why "Asynchronous by Default" will dictate the winners of the 2030
+                            economy.</p>
+                        <div id="res-li-tags" style="color: var(--accent-cyan); font-size: 0.875rem;">#Management
+                            #Leadership #Innovation</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- API Key Modal -->
+    <div id="apiModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+        <div class="modal-content glass-panel"
+            style="width: 100%; max-width: 500px; padding: 2rem; position: relative;">
+            <button onclick="toggleApiModal()"
+                style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: white; cursor: pointer;">
+                <i data-lucide="x"></i>
+            </button>
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i data-lucide="key" class="text-green"></i> API Settings
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                Enter your OpenAI API key to use the generator. Your key is stored locally in your browser and is never
+                sent to our servers.
+            </p>
+            <div style="margin-bottom: 1.5rem;">
+                <label
+                    style="display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--text-secondary);">OpenAI
+                    API Key</label>
+                <input type="password" id="apiKeyInput" placeholder="sk-..."
+                    style="width: 100%; padding: 0.75rem 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; color: white;">
+            </div>
+            <button onclick="saveApiKey()" class="btn btn-primary"
+                style="width: 100%; background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">
+                Save API Key
+            </button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleApiModal() {
+            const modal = document.getElementById('apiModal');
+            if (modal.style.display === 'none') {
+                modal.style.display = 'flex';
+                const savedKey = localStorage.getItem('omnicreator_openai_key');
+                if (savedKey) document.getElementById('apiKeyInput').value = savedKey;
+            } else {
+                modal.style.display = 'none';
+            }
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            if (key) {
+                localStorage.setItem('omnicreator_openai_key', key);
+                toggleApiModal();
+                alert('API Key saved successfully!');
+            } else {
+                alert('Please enter a valid API key.');
+            }
+        }
+
+        window.addEventListener('click', function (e) {
+            const modal = document.getElementById('apiModal');
+            if (e.target === modal) toggleApiModal();
+        });
+
+        document.getElementById('generateBtn').addEventListener('click', async function () {
+            const promptInput = document.getElementById('mainPrompt').value.trim();
+            if (!promptInput) {
+                alert("Please enter an article topic!"); return;
+            }
+
+            const apiKey = localStorage.getItem('omnicreator_openai_key');
+            if (!apiKey) {
+                alert("Please set your OpenAI API Key in the settings (gear icon) first.");
+                toggleApiModal();
+                return;
+            }
+
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Generating Factory Output...';
+            btn.disabled = true;
+            lucide.createIcons();
+
+            try {
+                const response = await fetch("https://api.openai.com/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${apiKey}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        model: "gpt-4",
+                        messages: [
+                            {
+                                role: "system",
+                                content: `You are an elite content marketing agency. The user will provide a topic. Generate a highly engaging blog post and corresponding social media copy in JSON format.
+                                
+                                Respond ONLY with a valid JSON object matching this structure exactly:
+                                {
+                                    "blog": {
+                                        "title": "A highly engaging SEO-friendly H1 title",
+                                        "p1": "A strong, hook-driven opening paragraph",
+                                        "h2_1": "Engaging subheadline 1",
+                                        "p2": "Detailed paragraph exploring the first sub-point",
+                                        "quote": "A powerful pull-quote representing a key takeaway",
+                                        "h2_2": "Engaging subheadline 2",
+                                        "p3": "Detailed paragraph exploring the second sub-point"
+                                    },
+                                    "social": {
+                                        "twitter": "A short, viral-style Twitter thread hook (include emojis)",
+                                        "twitterTags": "#Hashtag1 #Hashtag2",
+                                        "linkedin": "A professional, thought-leadership style LinkedIn post",
+                                        "linkedinTags": "#Leadership #Industry"
+                                    }
+                                }`
+                            },
+                            { role: "user", content: promptInput }
+                        ]
+                    })
+                });
+
+                if (!response.ok) throw new Error("API Request Failed");
+                const data = await response.json();
+
+                let contentData;
+                try {
+                    contentData = JSON.parse(data.choices[0].message.content);
+                } catch (e) {
+                    const match = data.choices[0].message.content.match(/```json\n([\s\S]*?)\n```/) || data.choices[0].message.content.match(/```\n([\s\S]*?)\n```/);
+                    contentData = JSON.parse(match[1]);
+                }
+
+                document.getElementById('res-blog-title').innerText = contentData.blog.title;
+                document.getElementById('res-blog-p1').innerText = contentData.blog.p1;
+                document.getElementById('res-blog-h2-1').innerText = contentData.blog.h2_1;
+                document.getElementById('res-blog-p2').innerText = contentData.blog.p2;
+                document.getElementById('res-blog-quote').innerText = contentData.blog.quote;
+                document.getElementById('res-blog-h2-2').innerText = contentData.blog.h2_2;
+                document.getElementById('res-blog-p3').innerText = contentData.blog.p3;
+
+                document.getElementById('res-tw-content').innerText = contentData.social.twitter;
+                document.getElementById('res-tw-tags').innerText = contentData.social.twitterTags;
+                document.getElementById('res-li-content').innerText = contentData.social.linkedin;
+                document.getElementById('res-li-tags').innerText = contentData.social.linkedinTags;
+
+                document.getElementById('resultsGrid').style.display = 'grid';
+                document.getElementById('resultsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (e) {
+                alert("Error connecting to AI: " + e.message);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+
+</html>

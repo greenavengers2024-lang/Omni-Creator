@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniCreator AI - Create Anything With One Prompt</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Premium Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-blob shape-1"></div>
+        <div class="gradient-blob shape-2"></div>
+        <div class="gradient-blob shape-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <!-- Navbar -->
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span>OmniCreator<span class="gradient-text">AI</span></span>
+            </a>
+            <div class="nav-links desktop-only">
+                <a href="pages/tools.html">AI Tools</a>
+                <a href="#features">Features</a>
+                <a href="#gallery">Gallery</a>
+                <a href="pages/pricing.html">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <a href="pages/login.html" class="btn btn-ghost">Log In</a>
+                <a href="pages/signup.html" class="btn btn-primary gradient-bg">Get Started</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu glass-panel" id="mobileMenu">
+        <div class="mobile-links">
+            <a href="pages/tools.html">AI Tools</a>
+            <a href="#features">Features</a>
+            <a href="#gallery">Gallery</a>
+            <a href="pages/pricing.html">Pricing</a>
+            <hr class="glass-divider">
+            <a href="pages/login.html">Log In</a>
+            <a href="pages/signup.html" class="text-gradient">Get Started Free</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-content">
+                <h1 class="hero-title">
+                    Create <span class="gradient-text type-effect">Anything</span><br>
+                    With One Prompt
+                </h1>
+                <p class="hero-subtitle">
+                    The ultimate AI playground. Generate digital content including images, blogs, websites, videos, logos, and business ideas instantly.
+                </p>
+                
+                <!-- Main Prompt Box -->
+                <div class="prompt-box-wrapper glass-panel glow-hover">
+                    <div class="prompt-input-container">
+                        <i data-lucide="sparkles" class="prompt-icon text-gradient"></i>
+                        <input type="text" class="main-prompt-input" placeholder="Describe what you want to create... (e.g., 'A cyberpunk city landscape at night')">
+                        <button class="btn btn-generate gradient-bg">
+                            Generate
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="prompt-suggestions">
+                        <span class="suggestion-chip">"A minimalist logo for a coffee shop"</span>
+                        <span class="suggestion-chip">"Blog post about future tech"</span>
+                        <span class="suggestion-chip">"Landing page for a fitness app"</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Floating AI Elements -->
+            <div class="floating-elements-container hidden-mobile">
+                <div class="floating-card glass-panel float-1" style="top: 20%; left: 5%;">
+                    <i data-lucide="image" class="text-cyan"></i>
+                    <span>Image Generated</span>
+                </div>
+                <div class="floating-card glass-panel float-2" style="top: 60%; left: 10%;">
+                    <i data-lucide="code" class="text-purple"></i>
+                    <span>Website Built</span>
+                </div>
+                <div class="floating-card glass-panel float-3" style="top: 30%; right: 5%;">
+                    <i data-lucide="pen-tool" class="text-blue"></i>
+                    <span>Logo Created</span>
+                </div>
+                <div class="floating-card glass-panel float-4" style="top: 70%; right: 10%;">
+                    <i data-lucide="video" class="text-pink"></i>
+                    <span>Video Rendered</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tools Grid -->
+        <section id="tools" class="tools-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">One Platform, <span class="gradient-text">Infinite Possibilities</span></h2>
+                    <p class="section-desc">Access our suite of powerful AI tools designed to multiply your creativity.</p>
+                </div>
+                
+                <div class="tools-grid">
+                    <!-- Tool 1 -->
+                    <a href="pages/image-generator.html" class="tool-card glass-panel glow-border">
+                        <div class="tool-icon-wrapper bg-gradient-cyan">
+                            <i data-lucide="image"></i>
+                        </div>
+                        <h3>AI Image Generator</h3>
+                        <p>Create stunning, photorealistic images and art from text descriptions in seconds.</p>
+                        <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                    </a>
+
+                    <!-- Tool 2 -->
+                    <a href="pages/content-factory.html" class="tool-card glass-panel glow-border">
+                        <div class="tool-icon-wrapper bg-gradient-green">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <h3>AI Content Factory</h3>
+                        <p>Generate blogs + images + social posts together instantly.</p>
+                        <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                    </a>
+
+                    <!-- Tool 3 -->
+                    <a href="pages/website-builder.html" class="tool-card glass-panel glow-border">
+                        <div class="tool-icon-wrapper bg-gradient-blue">
+                            <i data-lucide="layout"></i>
+                        </div>
+                        <h3>AI Website Builder</h3>
+                        <p>Generate fully functional, responsive websites just by describing what you need.</p>
+                        <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                    </a>
+
+                    <!-- Tool 4 -->
+                    <a href="pages/social-creator.html" class="tool-card glass-panel glow-border">
+                        <div class="tool-icon-wrapper bg-gradient-pink">
+                            <i data-lucide="share-2"></i>
+                        </div>
+                        <h3>AI Social Creator</h3>
+                        <p>Automatically generate platform-optimized Instagram posts and copy.</p>
+                        <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                    </a>
+
+                    <!-- Tool 5 -->
+                    <a href="pages/startup-generator.html" class="tool-card glass-panel glow-border">
+                        <div class="tool-icon-wrapper bg-gradient-orange">
+                            <i data-lucide="lightbulb"></i>
+                        </div>
+                        <h3>Startup Generator</h3>
+                        <p>Type "give me a business idea" and get a full startup plan mapped out.</p>
+                        <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                    </a>
+
+                    <!-- Tool 6 -->
+                    <a href="pages/one-prompt.html" class="tool-card glass-panel glow-border">
+                        <div class="tool-icon-wrapper bg-gradient-purple">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <h3>One Prompt Creator</h3>
+                        <p>Generate a brand name, logo, site outline, and marketing from one idea.</p>
+                        <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section section-padding position-relative">
+            <div class="features-bg-elements">
+                <div class="glow-line line-1"></div>
+                <div class="glow-line line-2"></div>
+            </div>
+            <div class="container">
+                <div class="feature-split-layout">
+                    <div class="feature-text">
+                        <h2 class="section-title">The <span class="gradient-text">One Prompt</span> Creator</h2>
+                        <p class="feature-lead">Why use 10 different AI tools when you can use just one?</p>
+                        <ul class="feature-list">
+                            <li>
+                                <div class="feature-list-icon"><i data-lucide="zap"></i></div>
+                                <div>
+                                    <h4>Lightning Fast Generation</h4>
+                                    <p>Our optimized models deliver results in milliseconds.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-list-icon"><i data-lucide="layers"></i></div>
+                                <div>
+                                    <h4>Multi-modal Output</h4>
+                                    <p>Get text, images, and code all from a single request.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-list-icon"><i data-lucide="shield"></i></div>
+                                <div>
+                                    <h4>Commercial Rights</h4>
+                                    <p>You own 100% of the content you generate securely.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="dashboard-mockup glass-panel">
+                            <div class="mockup-header">
+                                <div class="dots"><span></span><span></span><span></span></div>
+                                <div class="mockup-title"><a href="pages/one-prompt.html" style="color: inherit; text-decoration: none;">OmniCreator Workspace <i data-lucide="external-link" style="width: 12px; height: 12px; display: inline; margin-left: 4px;"></i></a></div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="chat-bubble user-bubble">
+                                    "Create a brand kit for a cyberpunk coffee shop, including a logo, color palette, and a brief landing page intro."
+                                </div>
+                                <div class="chat-bubble ai-bubble generating">
+                                    <span class="dot-pulse"></span>
+                                    <span class="dot-pulse"></span>
+                                    <span class="dot-pulse"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section section-padding text-center">
+            <div class="container">
+                <div class="cta-box glass-panel glow-border-large">
+                    <h2>Ready to unlock your <span class="gradient-text">creative potential?</span></h2>
+                    <p>Join thousands of creators building the future with OmniCreator AI.</p>
+                    <div class="cta-actions">
+                        <a href="pages/signup.html" class="btn btn-primary btn-large gradient-bg">Start Creating for Free</a>
+                        <p class="cta-note">No credit card required. Cancel anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i data-lucide="zap" class="logo-icon text-gradient"></i>
+                        <span>OmniCreator<span class="gradient-text">AI</span></span>
+                    </a>
+                    <p>The operating system for modern creativity.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="github"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#">Image Generator</a></li>
+                        <li><a href="#">Writing Studio</a></li>
+                        <li><a href="#">Website Builder</a></li>
+                        <li><a href="#">Video Creator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Prompt Guide</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Community Gallery</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 OmniCreator AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

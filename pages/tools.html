@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools - OmniCreator AI</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tools-header {
+            text-align: center;
+            padding: calc(var(--header-height) + 4rem) 0 3rem;
+        }
+
+        .tools-grid {
+            margin-bottom: 5rem;
+        }
+
+        /* Tool Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .tab-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <!-- Premium Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-blob shape-1"></div>
+        <div class="gradient-blob shape-2"></div>
+        <div class="gradient-blob shape-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <!-- Navbar -->
+    <nav class="navbar glass-nav">
+        <!-- Exact same navbar as index.html -->
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span>OmniCreator<span class="gradient-text">AI</span></span>
+            </a>
+            <div class="nav-links desktop-only">
+                <a href="tools.html" class="text-purple">AI Tools</a>
+                <a href="../index.html#features">Features</a>
+                <a href="../index.html#gallery">Gallery</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-ghost">Log In</a>
+                <a href="signup.html" class="btn btn-primary gradient-bg">Get Started</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu glass-panel" id="mobileMenu">
+        <div class="mobile-links">
+            <a href="tools.html" class="text-purple">AI Tools</a>
+            <a href="../index.html#features">Features</a>
+            <a href="../index.html#gallery">Gallery</a>
+            <a href="pricing.html">Pricing</a>
+            <hr class="glass-divider">
+            <a href="login.html">Log In</a>
+            <a href="signup.html" class="text-gradient">Get Started Free</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="container">
+            <div class="tools-header">
+                <h1 class="hero-title">OmniCreator <span class="gradient-text">Tools</span></h1>
+                <p class="hero-subtitle text-center">Everything you need to create stunning digital content, powered by advanced AI models.</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active">All Tools</button>
+                <button class="tab-btn">Generation</button>
+                <button class="tab-btn">Business</button>
+                <button class="tab-btn">Marketing</button>
+            </div>
+            
+            <div class="tools-grid">
+                <!-- Tool 1 -->
+                <a href="image-generator.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-cyan">
+                        <i data-lucide="image"></i>
+                    </div>
+                    <h3>AI Image Generator</h3>
+                    <p>Create stunning, photorealistic images and art from text descriptions in seconds.</p>
+                    <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                </a>
+
+                <!-- Tool 2 -->
+                <a href="content-factory.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-green">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3>AI Content Factory</h3>
+                    <p>Generate blogs + images + social posts together instantly.</p>
+                    <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                </a>
+
+                <!-- Tool 3 -->
+                <a href="website-builder.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-blue">
+                        <i data-lucide="layout"></i>
+                    </div>
+                    <h3>AI Website Builder</h3>
+                    <p>Generate fully functional, responsive websites just by describing what you need.</p>
+                    <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                </a>
+
+                <!-- Tool 4 -->
+                <a href="social-creator.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-pink">
+                        <i data-lucide="share-2"></i>
+                    </div>
+                    <h3>AI Social Creator</h3>
+                    <p>Automatically generate platform-optimized Instagram posts and copy.</p>
+                    <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                </a>
+
+                <!-- Tool 5 -->
+                <a href="startup-generator.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-orange">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h3>Startup Generator</h3>
+                    <p>Type "give me a business idea" and get a full startup plan mapped out.</p>
+                    <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                </a>
+
+                <!-- Tool 6 -->
+                <a href="one-prompt.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-purple">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <h3>One Prompt Creator</h3>
+                    <p>Generate a brand name, logo, site outline, and marketing from one idea.</p>
+                    <div class="tool-arrow"><i data-lucide="arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section section-padding text-center" style="margin-bottom: 4rem;">
+            <div class="container">
+                <div class="cta-box glass-panel glow-border-large">
+                    <h2>Not sure where to <span class="gradient-text">start?</span></h2>
+                    <p>Try the One Prompt Creator and let AI handle everything for you.</p>
+                    <div class="cta-actions">
+                        <a href="one-prompt.html" class="btn btn-primary btn-large gradient-bg">Try One Prompt Creator</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Summary -->
+    <footer class="footer" style="padding-bottom: 2rem;">
+        <div class="container text-center text-muted text-sm">
+            <p>&copy; 2026 OmniCreator AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

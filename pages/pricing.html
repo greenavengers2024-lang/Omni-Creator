@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - OmniCreator AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .pricing-header {
+            text-align: center;
+            padding: calc(var(--header-height) + 4rem) 0 3rem;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto 5rem;
+        }
+        
+        .pricing-card {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .pricing-card.popular {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: scale(1.05);
+            background: linear-gradient(180deg, rgba(30, 30, 48, 0.8) 0%, rgba(15, 15, 25, 0.6) 100%);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .tier-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tier-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            min-height: 45px;
+        }
+        
+        .tier-price {
+            font-size: 3rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: baseline;
+        }
+        
+        .tier-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-left: 0.5rem;
+        }
+        
+        .feature-list-pricing {
+            margin-bottom: 2.5rem;
+            flex-grow: 1;
+        }
+        
+        .feature-list-pricing li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .feature-list-pricing li i {
+            color: var(--accent-green);
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .pricing-card .btn {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <!-- Premium Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-blob shape-1"></div>
+        <div class="gradient-blob shape-2"></div>
+        <div class="gradient-blob shape-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <!-- Navbar -->
+    <nav class="navbar glass-nav">
+        <!-- Exact same navbar as index.html -->
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span>OmniCreator<span class="gradient-text">AI</span></span>
+            </a>
+            <div class="nav-links desktop-only">
+                <a href="tools.html">AI Tools</a>
+                <a href="../index.html#features">Features</a>
+                <a href="../index.html#gallery">Gallery</a>
+                <a href="pricing.html" class="text-purple">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-ghost">Log In</a>
+                <a href="signup.html" class="btn btn-primary gradient-bg">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section class="container">
+            <div class="pricing-header">
+                <h1 class="hero-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h1>
+                <p class="hero-subtitle text-center">Unlock the full power of all our AI tools with one subscription.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Free Tier -->
+                <div class="pricing-card glass-panel">
+                    <h3 class="tier-name">Hobby</h3>
+                    <p class="tier-desc">Perfect for trying out the platform and light usage.</p>
+                    <div class="tier-price">$0<span>/month</span></div>
+                    
+                    <ul class="feature-list-pricing">
+                        <li><i data-lucide="check-circle-2"></i> 100 Generation Credits / mo</li>
+                        <li><i data-lucide="check-circle-2"></i> Access to all base models</li>
+                        <li><i data-lucide="check-circle-2"></i> 720p Video Generation</li>
+                        <li><i data-lucide="check-circle-2"></i> Standard Image Quality</li>
+                        <li><i data-lucide="check-circle-2"></i> Community Support</li>
+                    </ul>
+                    
+                    <a href="signup.html" class="btn btn-ghost">Start Free</a>
+                </div>
+                
+                <!-- Pro Tier (Popular) -->
+                <div class="pricing-card popular glass-panel">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3 class="tier-name gradient-text">Creator Pro</h3>
+                    <p class="tier-desc">The ultimate toolkit for content creators and professionals.</p>
+                    <div class="tier-price">$29<span>/month</span></div>
+                    
+                    <ul class="feature-list-pricing">
+                        <li><i data-lucide="check-circle-2"></i> 5,000 Generation Credits / mo</li>
+                        <li><i data-lucide="check-circle-2"></i> Access to premium HD models</li>
+                        <li><i data-lucide="check-circle-2"></i> 4K Video Generation</li>
+                        <li><i data-lucide="check-circle-2"></i> High-Res Image Quality</li>
+                        <li><i data-lucide="check-circle-2"></i> Commercial Usage Rights</li>
+                        <li><i data-lucide="check-circle-2"></i> Priority Email Support</li>
+                    </ul>
+                    
+                    <a href="signup.html" class="btn btn-primary gradient-bg">Get Creator Pro</a>
+                </div>
+                
+                <!-- Enterprise Tier -->
+                <div class="pricing-card glass-panel">
+                    <h3 class="tier-name">Agency</h3>
+                    <p class="tier-desc">For teams scaling their content production.</p>
+                    <div class="tier-price">$99<span>/month</span></div>
+                    
+                    <ul class="feature-list-pricing">
+                        <li><i data-lucide="check-circle-2"></i> Unlimited Generation Credits</li>
+                        <li><i data-lucide="check-circle-2"></i> 5 Team Member Accounts</li>
+                        <li><i data-lucide="check-circle-2"></i> Custom Model Fine-tuning</li>
+                        <li><i data-lucide="check-circle-2"></i> API Access</li>
+                        <li><i data-lucide="check-circle-2"></i> White-label Dashboard</li>
+                        <li><i data-lucide="check-circle-2"></i> 24/7 Dedicated Support</li>
+                    </ul>
+                    
+                    <a href="signup.html" class="btn btn-ghost">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Summary -->
+    <footer class="footer" style="padding-bottom: 2rem;">
+        <div class="container text-center text-muted text-sm">
+            <p>&copy; 2026 OmniCreator AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

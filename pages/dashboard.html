@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - OmniCreator AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background-color: var(--bg-surface-solid);
+        }
+        
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background: rgba(10, 10, 15, 0.95);
+            border-right: 1px solid var(--border-subtle);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar-brand {
+            padding: 0 0.5rem 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--accent-purple);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .nav-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 1.5rem 0.5rem 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Dashboard Content Area */
+        .dashboard-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .welcome-text p {
+            color: var(--text-secondary);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .stat-info h4 {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-info .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+        }
+
+        @media (max-width: 991px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <!-- Premium Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-blob shape-1"></div>
+        <div class="gradient-blob shape-2"></div>
+        <div class="gradient-blob shape-3"></div>
+        <div class="grid-overlay" style="opacity: 0.5;"></div>
+    </div>
+    
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <a href="../index.html" class="logo">
+                    <i data-lucide="zap" class="logo-icon"></i>
+                    <span>OmniCreator<span class="gradient-text">AI</span></span>
+                </a>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i> Overview
+                </a>
+                
+                <div class="nav-category">AI Tools</div>
+                
+                <a href="one-prompt.html" class="nav-item">
+                    <i data-lucide="sparkles" class="text-gradient"></i> One Prompt Creator
+                </a>
+                <a href="startup-generator.html" class="nav-item">
+                    <i data-lucide="lightbulb" class="text-orange"></i> Startup Generator
+                </a>
+                <a href="content-factory.html" class="nav-item">
+                    <i data-lucide="file-text" class="text-green"></i> Content Factory
+                </a>
+                <a href="website-builder.html" class="nav-item">
+                    <i data-lucide="layout" class="text-blue"></i> Website Builder
+                </a>
+                <a href="social-creator.html" class="nav-item">
+                    <i data-lucide="share-2" class="text-pink"></i> Social Creator
+                </a>
+                <a href="image-generator.html" class="nav-item">
+                    <i data-lucide="image" class="text-cyan"></i> Image Generator
+                </a>
+
+                <div class="nav-category">Settings</div>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i> Account
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="credit-card"></i> Billing
+                </a>
+            </nav>
+            
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div class="nav-item" style="cursor: pointer;">
+                    <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" alt="User" style="width: 32px; height: 32px; border-radius: 50%;">
+                    <div>
+                        <div style="font-size: 0.875rem; font-weight: 600; color: white;">Demo User</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Pro Plan</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Welcome back, Creator!</h1>
+                    <p>Here's a summary of your recent activity and credits.</p>
+                </div>
+                <a href="one-prompt.html" class="btn btn-primary gradient-bg">
+                    <i data-lucide="zap"></i> Quick Create
+                </a>
+            </header>
+
+            <!-- Quick Stats -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon text-purple">
+                        <i data-lucide="coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Credits Remaining</h4>
+                        <div class="value">4,820</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon text-cyan">
+                        <i data-lucide="image"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Images Generated</h4>
+                        <div class="value">124</div>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon text-blue">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Words Written</h4>
+                        <div class="value">24.5k</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reused Tools Grid from Homepage -->
+            <h2 class="mb-4 text-gradient" style="margin-bottom: 1.5rem;">Your Toolkit</h2>
+            <div class="tools-grid">
+                <!-- Tool 1 -->
+                <a href="startup-generator.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-orange">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h3>Startup Generator</h3>
+                    <p>Enter an idea and get a full business plan instantly.</p>
+                </a>
+                
+                <!-- Tool 2 -->
+                <a href="content-factory.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-green">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3>Content Factory</h3>
+                    <p>Generate blogs, images, and social posts together.</p>
+                </a>
+                
+                <!-- Tool 3 -->
+                <a href="website-builder.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-blue">
+                        <i data-lucide="layout"></i>
+                    </div>
+                    <h3>Website Builder</h3>
+                    <p>Turn a text prompt into a functional landing page.</p>
+                </a>
+                
+                <!-- Tool 4 -->
+                <a href="social-creator.html" class="tool-card glass-panel glow-border">
+                    <div class="tool-icon-wrapper bg-gradient-pink">
+                        <i data-lucide="share-2"></i>
+                    </div>
+                    <h3>Social Creator</h3>
+                    <p>Auto-generate platform-optimized Instagram posts.</p>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
